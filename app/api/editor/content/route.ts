@@ -1,14 +1,17 @@
+import { authorizedRequest, accessDenied } from '../../../../lib/site-access';
 import { databaseConfigured, mediaConfigured, readState, writeContent } from '../../../../lib/content-db';
 import { requireRevision, validateDocument } from '../../../../lib/content-schema';
 import { editorError, readJSON, requireSameOrigin } from '../../../../lib/editor-request';
 import { revalidatePath } from 'next/cache';
 export const dynamic = 'force-dynamic';
-export async function GET() {
+export async function GET(request: Request) {
+  if (!authorizedRequest(request)) return accessDenied();
   if (!databaseConfigured()) return Response.json({ ready:false, mediaReady:mediaConfigured(), error:'Connect Neon Postgres in Vercel Storage, then redeploy to enable saving.' }, { headers:{'Cache-Control':'no-store'} });
   try { return Response.json({ ready:true, mediaReady:mediaConfigured(), state:await readState() }, { headers:{'Cache-Control':'no-store'} }); }
   catch (error) { return editorError(error); }
 }
 export async function POST(request: Request) {
+  if (!authorizedRequest(request)) return accessDenied();
   try {
     requireSameOrigin(request);
     const body = await readJSON(request);

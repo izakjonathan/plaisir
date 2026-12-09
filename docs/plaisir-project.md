@@ -14,7 +14,7 @@ Agilera headings; Bricolage Grotesque supporting type. Current colors come from 
 lib/deck.ts, lib/finance.ts and their tests retain historical calculation provenance; they are not imported by live routes. docs/brand-and-model.md is a historical source reference.
 
 ## Content and storage contracts
-/admin deliberately has no login in this phase. Do not change that without instruction. Neon owns draft/published/previous content. Retain revisions, publish, restore, preview messages and legacy fallbacks. Private Blob upload uses presigned/OIDC support. Keep the normal image/file picker, crop coordinates and alt text. Never overwrite published content for a code cleanup or test.
+All site routes, including /admin, APIs, media and forecast downloads, require the shared password. Neon owns draft/published/previous content. Retain revisions, publish, restore, preview messages and legacy fallbacks. Private Blob upload uses presigned/OIDC support. Keep the normal image/file picker, crop coordinates and alt text. Never overwrite published content for a code cleanup or test.
 
 ## Motion and accessibility
 Respect system reduced motion; no public motion toggle. Preserve first-paint splash protection, first-visit/return-visit behavior, menu cancellation, focus restoration and Story session arrivals. Keep SVG bottle placements continuous and clear of text. Measured placement is deliberate; do not add text masks.

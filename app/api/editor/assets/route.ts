@@ -1,3 +1,4 @@
+import { authorizedRequest, accessDenied } from '../../../../lib/site-access';
 import { del, get, put } from '@vercel/blob';
 import { ensureSchema, sql } from '../../../../lib/content-db';
 import { editorError, readJSON, requireSameOrigin } from '../../../../lib/editor-request';
@@ -5,7 +6,8 @@ import { processImage } from '../../../../lib/process-image';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-export async function GET() {
+export async function GET(request: Request) {
+  if (!authorizedRequest(request)) return accessDenied();
   try {
     await ensureSchema();
     const rows = await sql()`SELECT id,width,height,alt FROM plaisir_media ORDER BY created_at DESC LIMIT 250`;
@@ -13,6 +15,7 @@ export async function GET() {
   } catch (error) { return editorError(error); }
 }
 export async function POST(request: Request) {
+  if (!authorizedRequest(request)) return accessDenied();
   try {
     requireSameOrigin(request);
     const { id, alt } = await readJSON(request);

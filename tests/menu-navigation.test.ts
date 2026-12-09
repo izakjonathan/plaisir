@@ -50,8 +50,8 @@ test('unmount cancels the covered handoff and clears temporary scroll suppressio
 
 test('opening the menu warms every other destination before a selection',()=>{
  const h=harness();h.open();
- assert.deepEqual(h.prefetches,['/investors']);
- assert.ok(!JSON.stringify(h.menu()).includes('/financials'));
+ assert.deepEqual(h.prefetches,['/investors','/financials','/financials-v2']);
+ assert.ok(JSON.stringify(h.menu()).includes('/financials'));
  h.unmount();
 });
 

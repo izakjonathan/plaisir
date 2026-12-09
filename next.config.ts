@@ -6,6 +6,8 @@ const config: NextConfig = {
   devIndicators: false,
   allowedDevOrigins: ["terminal.local"],
   images: {
+    // Private images must be fetched by the browser with its access cookie.
+    unoptimized: true,
     deviceSizes: [360, 480, 640, 750, 828, 1080, 1200, 1600, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256],
     qualities: [75],

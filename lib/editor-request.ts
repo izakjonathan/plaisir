@@ -1,4 +1,4 @@
-// Login is deliberately not required in this version. Add authorization here later.
+// Route handlers verify the shared access session before reading or mutating content.
 export function requireSameOrigin(request: Request) {
   const origin = request.headers.get('origin');
   const target = new URL(request.url);

@@ -1,6 +1,6 @@
 {
   "name": "plaisir",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
     "@vercel/blob": "^2.8.2",
-    "next": "16.4.2",
+    "next": "16.5.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "sharp": "^0.35.5"

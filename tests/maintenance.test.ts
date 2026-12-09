@@ -8,8 +8,8 @@ import * as publicPages from '../lib/public-pages.ts';
 function harness(enabled=true){
  const exports:Record<string,any>={};
  class ResponseMock{body:unknown;options:any;constructor(body:unknown,options:any){this.body=body;this.options=options;}static next(){return {headers:new Headers()};}}
- vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../proxy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,require:(name:string)=>name==='next/server'?{NextResponse:ResponseMock}:name==='./lib/public-pages'?publicPages:{...maintenance,COMING_SOON:enabled}});
- return (path:string, headers:HeadersInit={})=>exports.proxy({nextUrl:new URL(path,'https://www.plaisirnyc.com'),headers:new Headers(headers)});
+ vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../proxy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,require:(name:string)=>name==='next/server'?{NextResponse:ResponseMock}:name==='./lib/public-pages'?publicPages:name==='./lib/site-access'?{ACCESS_COOKIE:'plaisir_access',validAccessToken:()=>true}:{...maintenance,COMING_SOON:enabled}});
+ return (path:string, headers:HeadersInit={})=>exports.proxy({nextUrl:new URL(path,'https://www.plaisirnyc.com'),headers:new Headers(headers),cookies:{get:()=>undefined},method:'GET',url:new URL(path,'https://www.plaisirnyc.com').href});
 }
 test('coming soon still replaces public pages and directly opened previews',()=>{
  const proxy=harness();
@@ -22,7 +22,7 @@ test('maintenance blocks unrelated APIs, invalid media paths and forecast downlo
  const proxy=harness();for(const path of ['/api/other','/api/editor/other','/media/example','/forecasts/Plaisir-Investor-Forecast.pdf'])assert.equal(proxy(path).options.status,503);
 });
 test('disabling maintenance restores normal proxy behavior',()=>{
- assert.equal(harness(false)('/investors').headers.get('Cache-Control'),null);
+ assert.equal(harness(false)('/investors').headers.get('Cache-Control'),'private, no-store');
  assert.equal(harness(false)('/admin').headers.get('Cache-Control'),'private, no-store');
 });
 
@@ -42,5 +42,5 @@ test('editor actions, uploaded images and embedded draft previews work during ma
  assert.equal(proxy('/?preview=draft',iframe).headers.get('Cache-Control'),'private, no-store');
  assert.equal(proxy('/investors?preview=draft',iframe).headers.get('Cache-Control'),'private, no-store');
  assert.equal(proxy('/investors',iframe).body,maintenance.comingSoonHTML);
- assert.equal(proxy('/media/01234567-89ab-cdef-0123-456789abcdef').headers.get('Cache-Control'),null);
+ assert.equal(proxy('/media/01234567-89ab-cdef-0123-456789abcdef').headers.get('Cache-Control'),'private, no-store');
 });
