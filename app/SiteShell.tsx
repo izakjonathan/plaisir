@@ -13,6 +13,7 @@ const areas = [
     { href: "/investors", label: "The story", description: "The business behind Plaisir" },
     { href: "/financials", label: "The numbers", description: "The financial illustration" },
     { href: "/financials-v2", label: "The Numbers v2", description: "The investor forecast & funding plan" },
+    { href: SEED_PRESENTATION_PATH, label: "Seed presentation", description: "The Plaisir investment presentation" },
 ].filter(area => isPublicLinkVisible(area.href));
 type Phase = "closed" | "opening" | "open" | "closing";
 function MarketingShell({ children }: {

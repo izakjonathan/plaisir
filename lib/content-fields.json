@@ -1361,6 +1361,24 @@
     "multiline": true
   },
   {
+    "id": "shared.menu.4.label",
+    "page": "shared",
+    "section": "menu",
+    "label": "Seed presentation menu label",
+    "kind": "text",
+    "default": "Seed presentation",
+    "multiline": true
+  },
+  {
+    "id": "shared.menu.4.description",
+    "page": "shared",
+    "section": "menu",
+    "label": "Seed presentation menu description",
+    "kind": "text",
+    "default": "The Plaisir investment presentation",
+    "multiline": true
+  },
+  {
     "id": "brand.green",
     "page": "brand",
     "section": "Brand palette",
